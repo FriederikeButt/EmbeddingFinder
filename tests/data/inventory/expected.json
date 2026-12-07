@@ -1,0 +1,2057 @@
+{
+ "note": "reference embeddings from earlier research; all values computed once with embedfind and frozen",
+ "embeddings": {
+  "B1": {
+   "host": "bb72",
+   "inner": "steane",
+   "m": 1,
+   "counts": {
+    "code": 7,
+    "per_copy": [
+     7
+    ],
+    "zero": 10,
+    "plus": 15,
+    "pairs": 20,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 1,
+    "n_spec": 11,
+    "plus": 11,
+    "zero": 0,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 3,
+     "rank": 3
+    },
+    "Z": {
+     "generators_ok": [
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 3,
+     "rank": 3
+    }
+   },
+   "detector_like_dims": {
+    "X": 3,
+    "Z": 6
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 14
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 6
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 11,
+    "f_Z": 0,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B2": {
+   "host": "bb72",
+   "inner": "steane",
+   "m": 2,
+   "counts": {
+    "code": 14,
+    "per_copy": [
+     7,
+     7
+    ],
+    "zero": 4,
+    "plus": 6,
+    "pairs": 24,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 2,
+    "n_spec": 10,
+    "plus": 6,
+    "zero": 4,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 6,
+     "rank": 6
+    },
+    "Z": {
+     "generators_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 6,
+     "rank": 6
+    }
+   },
+   "detector_like_dims": {
+    "X": 7,
+    "Z": 7
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 13
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 11
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": 2,
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": 2,
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 6,
+    "f_Z": 4,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B3": {
+   "host": "bb72",
+   "inner": "steane",
+   "m": 3,
+   "counts": {
+    "code": 21,
+    "per_copy": [
+     7,
+     7,
+     7
+    ],
+    "zero": 9,
+    "plus": 12,
+    "pairs": 15,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 3,
+    "n_spec": 9,
+    "plus": 6,
+    "zero": 3,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 7,
+     "rank": 9
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 6,
+     "rank": 9
+    }
+   },
+   "detector_like_dims": {
+    "X": 7,
+    "Z": 7
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 13
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 10
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 3,
+      "X_errors_flip_zerobar": 2,
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 3,
+      "X_errors_flip_zerobar": 2,
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 6,
+    "f_Z": 3,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B4": {
+   "host": "bb72",
+   "inner": "usc13",
+   "m": 1,
+   "counts": {
+    "code": 13,
+    "per_copy": [
+     13
+    ],
+    "zero": 17,
+    "plus": 24,
+    "pairs": 9,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 1,
+    "n_spec": 11,
+    "plus": 11,
+    "zero": 0,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+     ],
+     "rank_preserved": 5,
+     "rank": 6
+    },
+    "Z": {
+     "generators_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 6,
+     "rank": 6
+    }
+   },
+   "detector_like_dims": {
+    "X": 8,
+    "Z": 10
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 19
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 10
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 11,
+    "f_Z": 0,
+    "c3_strict": null,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B5": {
+   "host": "bb72",
+   "inner": "usc13",
+   "m": 2,
+   "counts": {
+    "code": 26,
+    "per_copy": [
+     13,
+     13
+    ],
+    "zero": 8,
+    "plus": 16,
+    "pairs": 8,
+    "ghzX": 2,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 2,
+    "n_spec": 10,
+    "plus": 10,
+    "zero": 0,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false
+     ],
+     "rank_preserved": 9,
+     "rank": 12
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+     ],
+     "rank_preserved": 9,
+     "rank": 12
+    }
+   },
+   "detector_like_dims": {
+    "X": 9,
+    "Z": 9
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 19
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 9
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 10,
+    "f_Z": 0,
+    "c3_strict": null,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B6": {
+   "host": "bb72",
+   "inner": "usc13",
+   "m": 3,
+   "counts": {
+    "code": 39,
+    "per_copy": [
+     13,
+     13,
+     13
+    ],
+    "zero": 3,
+    "plus": 6,
+    "pairs": 12,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 3,
+    "n_spec": 9,
+    "plus": 4,
+    "zero": 5,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 8,
+     "rank": 18
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 6,
+     "rank": 18
+    }
+   },
+   "detector_like_dims": {
+    "X": 8,
+    "Z": 6
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 12
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 11
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": 2,
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": 2,
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 4,
+    "f_Z": 5,
+    "c3_strict": null,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B7": {
+   "host": "bb72",
+   "inner": "usc13",
+   "m": 4,
+   "counts": {
+    "code": 52,
+    "per_copy": [
+     13,
+     13,
+     13,
+     13
+    ],
+    "zero": 6,
+    "plus": 6,
+    "pairs": 4,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 4,
+    "n_spec": 8,
+    "plus": 4,
+    "zero": 4,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 7,
+     "rank": 24
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 7,
+     "rank": 24
+    }
+   },
+   "detector_like_dims": {
+    "X": 7,
+    "Z": 7
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 11
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 11
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       2,
+       2
+      ],
+      "per_target": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       2,
+       2
+      ],
+      "per_target": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": 1,
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": 1,
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 4,
+    "f_Z": 4,
+    "c3_strict": null,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B8": {
+   "host": "bb72",
+   "inner": "qrm15",
+   "m": 1,
+   "counts": {
+    "code": 15,
+    "per_copy": [
+     15
+    ],
+    "zero": 3,
+    "plus": 42,
+    "pairs": 6,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 1,
+    "n_spec": 11,
+    "plus": 11,
+    "zero": 0,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 4,
+     "rank": 4
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 2,
+     "rank": 10
+    }
+   },
+   "detector_like_dims": {
+    "X": 13,
+    "Z": 2
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 24
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 2
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 2,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 11,
+    "f_Z": 0,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "B9": {
+   "host": "bb72",
+   "inner": "qrm15",
+   "m": 2,
+   "counts": {
+    "code": 30,
+    "per_copy": [
+     15,
+     15
+    ],
+    "zero": 6,
+    "plus": 18,
+    "pairs": 9,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 72
+   },
+   "spectators": {
+    "k_host": 12,
+    "targets": 2,
+    "n_spec": 10,
+    "plus": 5,
+    "zero": 5,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 8,
+     "rank": 8
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 8,
+     "rank": 20
+    }
+   },
+   "detector_like_dims": {
+    "X": 8,
+    "Z": 8
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 13
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 13
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 3,
+      "X_errors_flip_zerobar": 3,
+      "S2_ok": true
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 3,
+      "X_errors_flip_zerobar": 3,
+      "S2_ok": true
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 5,
+    "f_Z": 5,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "F1": {
+   "host": "sd48e",
+   "inner": "steane",
+   "m": 1,
+   "counts": {
+    "code": 7,
+    "per_copy": [
+     7
+    ],
+    "zero": 3,
+    "plus": 14,
+    "pairs": 6,
+    "ghzX": 4,
+    "ghzZ": 0,
+    "n": 48
+   },
+   "spectators": {
+    "k_host": 6,
+    "targets": 1,
+    "n_spec": 5,
+    "plus": 5,
+    "zero": 0,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 3,
+     "rank": 3
+    },
+    "Z": {
+     "generators_ok": [
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 3,
+     "rank": 3
+    }
+   },
+   "detector_like_dims": {
+    "X": 10,
+    "Z": 5
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 15
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 5
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 3,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 3,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 5,
+    "f_Z": 0,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "F2": {
+   "host": "sd48e",
+   "inner": "steane",
+   "m": 2,
+   "counts": {
+    "code": 14,
+    "per_copy": [
+     7,
+     7
+    ],
+    "zero": 5,
+    "plus": 7,
+    "pairs": 5,
+    "ghzX": 4,
+    "ghzZ": 0,
+    "n": 48
+   },
+   "spectators": {
+    "k_host": 6,
+    "targets": 2,
+    "n_spec": 4,
+    "plus": 4,
+    "zero": 0,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true
+     ],
+     "rank_preserved": 5,
+     "rank": 6
+    },
+    "Z": {
+     "generators_ok": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      true
+     ],
+     "rank_preserved": 5,
+     "rank": 6
+    }
+   },
+   "detector_like_dims": {
+    "X": 7,
+    "Z": 6
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 11
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 6
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       2,
+       3
+      ],
+      "per_target": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       2,
+       3
+      ],
+      "per_target": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": false
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 4,
+    "f_Z": 0,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "F3": {
+   "host": "sd48e",
+   "inner": "steane",
+   "m": 2,
+   "counts": {
+    "code": 14,
+    "per_copy": [
+     7,
+     7
+    ],
+    "zero": 6,
+    "plus": 5,
+    "pairs": 10,
+    "ghzX": 1,
+    "ghzZ": 0,
+    "n": 48
+   },
+   "spectators": {
+    "k_host": 6,
+    "targets": 2,
+    "n_spec": 4,
+    "plus": 4,
+    "zero": 0,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 4,
+     "rank": 6
+    },
+    "Z": {
+     "generators_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 6,
+     "rank": 6
+    }
+   },
+   "detector_like_dims": {
+    "X": 4,
+    "Z": 6
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 8
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 6
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       1,
+       3
+      ],
+      "per_target": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       1,
+       3
+      ],
+      "per_target": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 4,
+    "f_Z": 0,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "F4": {
+   "host": "sd48e",
+   "inner": "steane",
+   "m": 3,
+   "counts": {
+    "code": 21,
+    "per_copy": [
+     7,
+     7,
+     7
+    ],
+    "zero": 4,
+    "plus": 2,
+    "pairs": 9,
+    "ghzX": 0,
+    "ghzZ": 1,
+    "n": 48
+   },
+   "spectators": {
+    "k_host": 6,
+    "targets": 3,
+    "n_spec": 3,
+    "plus": 2,
+    "zero": 1,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 6,
+     "rank": 9
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true
+     ],
+     "rank_preserved": 7,
+     "rank": 9
+    }
+   },
+   "detector_like_dims": {
+    "X": 6,
+    "Z": 8
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 8
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 9
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       1,
+       2
+      ],
+      "per_target": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       1,
+       2
+      ],
+      "per_target": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": 1,
+      "S2_ok": true
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": 1,
+      "S2_ok": true
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 2,
+    "f_Z": 1,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  },
+  "F5": {
+   "host": "sd48e",
+   "inner": "qrm15",
+   "m": 1,
+   "counts": {
+    "code": 15,
+    "per_copy": [
+     15
+    ],
+    "zero": 6,
+    "plus": 9,
+    "pairs": 9,
+    "ghzX": 0,
+    "ghzZ": 0,
+    "n": 48
+   },
+   "spectators": {
+    "k_host": 6,
+    "targets": 1,
+    "n_spec": 5,
+    "plus": 3,
+    "zero": 2,
+    "other": 0
+   },
+   "stabilizers": {
+    "X": {
+     "generators_ok": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "rank_preserved": 4,
+     "rank": 4
+    },
+    "Z": {
+     "generators_ok": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "rank_preserved": 6,
+     "rank": 10
+    }
+   },
+   "detector_like_dims": {
+    "X": 4,
+    "Z": 6
+   },
+   "rep_search": {
+    "X": {
+     "exhaustive": true,
+     "dim": 7
+    },
+    "Z": {
+     "exhaustive": true,
+     "dim": 8
+    }
+   },
+   "source": "earlier research run",
+   "computed": {
+    "models": {
+     "checks": {
+      "escape": [
+       2,
+       1
+      ],
+      "per_target": [
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "checks+readouts": {
+      "escape": [
+       2,
+       1
+      ],
+      "per_target": [
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "checks+spectators": {
+      "escape": [
+       3,
+       3
+      ],
+      "per_target": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "spectator_escape": {
+     "checks": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": 1,
+      "S2_ok": true
+     },
+     "checks+readouts": {
+      "Z_errors_flip_plusbar": 1,
+      "X_errors_flip_zerobar": 1,
+      "S2_ok": true
+     },
+     "checks+spectators": {
+      "Z_errors_flip_plusbar": "n/a",
+      "X_errors_flip_zerobar": "n/a",
+      "S2_ok": true
+     }
+    },
+    "f_X": 3,
+    "f_Z": 2,
+    "c3_strict": true,
+    "computed_by": "embedfind.verify (exact SAT + enumeration; stim cross-check passed)"
+   }
+  }
+ }
+}

@@ -1,0 +1,588 @@
+{
+ "schema": "embedfind.embedding/2",
+ "distance": 3,
+ "detectors": "checks+spectators",
+ "host": {
+  "type": "quadcycle",
+  "G": [
+   3,
+   3,
+   1
+  ],
+  "a": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ]
+  ],
+  "b": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ]
+  ],
+  "c": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ]
+  ],
+  "d": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  "name": "q54",
+  "sha256": "11d966cd57ff988fcec243694f5050a23c0dc852e390560034c6a93f35385d0a"
+ },
+ "inner": {
+  "name": "steane",
+  "QX": [
+   [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "QZ": [
+   [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "LX": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "LZ": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "d": 3,
+  "check": {
+   "kind": "transversal_HXY",
+   "verifiable": true,
+   "fold": null,
+   "pattern": null
+  },
+  "labels": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "full_lift": [
+   true,
+   true
+  ],
+  "diagram": "steane_triangle",
+  "coords": null,
+  "distances": null,
+  "automorphisms_complete": true
+ },
+ "copies": [
+  [
+   5,
+   22,
+   12,
+   15,
+   42,
+   24,
+   44
+  ]
+ ],
+ "zero": [
+  14,
+  17,
+  18,
+  29,
+  36,
+  40,
+  41,
+  46,
+  50,
+  52,
+  53
+ ],
+ "plus": [
+  0,
+  3,
+  20,
+  25,
+  27,
+  31,
+  34,
+  39,
+  45
+ ],
+ "bell": [
+  [
+   2,
+   4
+  ],
+  [
+   11,
+   23
+  ],
+  [
+   16,
+   38
+  ]
+ ],
+ "ghz_x": [
+  [
+   7,
+   30,
+   33
+  ],
+  [
+   6,
+   19,
+   49
+  ],
+  [
+   1,
+   9,
+   10
+  ],
+  [
+   26,
+   37,
+   48
+  ]
+ ],
+ "ghz_z": [
+  [
+   13,
+   43,
+   51
+  ],
+  [
+   21,
+   35,
+   47
+  ],
+  [
+   8,
+   28,
+   32
+  ]
+ ],
+ "readouts": {
+  "x": [],
+  "z": []
+ },
+ "meta": {
+  "method": "anneal",
+  "seed": 1,
+  "phase": "FA"
+ },
+ "report": {
+  "ok": true,
+  "partition_ok": true,
+  "c1": {
+   "inner_consistent": true,
+   "x_exists": [
+    true
+   ],
+   "z_exists": [
+    true
+   ],
+   "pairing_delta": true,
+   "not_stabilizer": true,
+   "ok": true
+  },
+  "c2": {
+   "kind": "transversal_HXY",
+   "verified": true,
+   "stabilizers_preserved": true,
+   "stabilizer_signs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "X_image": "+YYYYYYY",
+   "Z_image": "-ZZZZZZZ",
+   "X_to_Y_class": true,
+   "Z_to_Z_class": true,
+   "ok": true
+  },
+  "c3_strict": true,
+  "dims": {
+   "dim_DX": 2,
+   "dim_FX": 6,
+   "dim_DX_S": 2,
+   "dim_DX_copy": [
+    2
+   ],
+   "gen_ok_X": [
+    false,
+    false,
+    true
+   ],
+   "preserved_X": 2,
+   "stab_rank_X": 3,
+   "dim_DZ": 4,
+   "dim_FZ": 5,
+   "dim_DZ_S": 3,
+   "dim_DZ_copy": [
+    3
+   ],
+   "gen_ok_Z": [
+    true,
+    true,
+    true
+   ],
+   "preserved_Z": 3,
+   "stab_rank_Z": 3,
+   "enum_consistent_esc_Z": true,
+   "enum_consistent_esc_X": true
+  },
+  "escape": {
+   "checks": [
+    1,
+    2
+   ],
+   "checks+readouts": [
+    1,
+    2
+   ],
+   "checks+spectators": [
+    3,
+    3
+   ]
+  },
+  "escape_per_target": [
+   [
+    3,
+    3
+   ]
+  ],
+  "witnesses": {
+   "checks": {
+    "Z_errors": [
+     0
+    ],
+    "X_errors": [
+     1,
+     12
+    ],
+    "reps_x": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      11,
+      12,
+      23,
+      24,
+      26,
+      31,
+      33,
+      34,
+      37,
+      42
+     ]
+    ],
+    "reps_z": [
+     [
+      12,
+      15,
+      17,
+      40,
+      43,
+      44,
+      51,
+      52
+     ]
+    ]
+   },
+   "checks+readouts": {
+    "Z_errors": [
+     0
+    ],
+    "X_errors": [
+     1,
+     12
+    ],
+    "reps_x": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      11,
+      12,
+      23,
+      24,
+      26,
+      31,
+      33,
+      34,
+      37,
+      42
+     ]
+    ],
+    "reps_z": [
+     [
+      12,
+      15,
+      17,
+      40,
+      43,
+      44,
+      51,
+      52
+     ]
+    ]
+   },
+   "checks+spectators": {
+    "Z_errors": [
+     10,
+     11,
+     39
+    ],
+    "X_errors": [
+     2,
+     30,
+     51
+    ],
+    "reps_x": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      11,
+      12,
+      23,
+      24,
+      26,
+      31,
+      33,
+      34,
+      37,
+      42
+     ]
+    ],
+    "reps_z": [
+     [
+      5,
+      7,
+      14,
+      15,
+      16,
+      17,
+      21,
+      30,
+      33,
+      36,
+      38,
+      42,
+      47
+     ]
+    ]
+   }
+  },
+  "spectators": {
+   "k_host": 6,
+   "targets": 1,
+   "f_X": 4,
+   "f_Z": 1,
+   "other": 0,
+   "needs_sign_readout": true,
+   "spectator_escape": {
+    "checks": {
+     "Z_errors_flip_plusbar": 1,
+     "X_errors_flip_zerobar": 1,
+     "S2_ok": true
+    },
+    "checks+readouts": {
+     "Z_errors_flip_plusbar": 1,
+     "X_errors_flip_zerobar": 1,
+     "S2_ok": true
+    },
+    "checks+spectators": {
+     "Z_errors_flip_plusbar": "n/a",
+     "X_errors_flip_zerobar": "n/a",
+     "S2_ok": true
+    }
+   }
+  },
+  "identities": {
+   "sum_rule": true,
+   "detector_identity": {
+    "lhs": -2,
+    "rhs": -2,
+    "rhs_mirror": -2,
+    "ok": true
+   },
+   "a_X": 23,
+   "a_Z": 24
+  },
+  "stim_crosscheck": null,
+  "notes": [
+   "no readouts: model 'checks+readouts' equals 'checks'"
+  ],
+  "model": "checks+spectators",
+  "seconds": 0.153,
+  "distance": 3,
+  "inner_distance": 3,
+  "harm_counts": {
+   "checks": {
+    "Z_errors": {
+     "1": 7,
+     "2": 80,
+     "3": 1743
+    },
+    "X_errors": {
+     "1": 0,
+     "2": 13,
+     "3": 317
+    }
+   },
+   "checks+readouts": {
+    "Z_errors": {
+     "1": 7,
+     "2": 80,
+     "3": 1743
+    },
+    "X_errors": {
+     "1": 0,
+     "2": 13,
+     "3": 317
+    }
+   },
+   "checks+spectators": {
+    "Z_errors": {
+     "1": 0,
+     "2": 0,
+     "3": 128
+    },
+    "X_errors": {
+     "1": 0,
+     "2": 0,
+     "3": 130
+    }
+   }
+  }
+ },
+ "report_summary": {
+  "escape": {
+   "checks": [
+    1,
+    2
+   ],
+   "checks+readouts": [
+    1,
+    2
+   ],
+   "checks+spectators": [
+    3,
+    3
+   ]
+  },
+  "f_X": 4,
+  "f_Z": 1,
+  "ok": true,
+  "distance": 3,
+  "detectors": "checks+spectators",
+  "embedfind_version": "0.1.0.dev0"
+ }
+}

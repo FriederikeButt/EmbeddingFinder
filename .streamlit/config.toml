@@ -1,0 +1,19 @@
+# embedfind GUI: local only.  The GUI is an optional extra; the Python API is the
+# main interface.  Nothing here talks to Streamlit / Snowflake services:
+#   - server only on 127.0.0.1 (not reachable from other machines), no browser auto-open
+#   - no usage statistics
+#   - toolbar "minimal": no Deploy button, no links to Streamlit / Snowflake in the menu
+#   - no file watcher (no Watchdog message, no automatic reloads)
+[server]
+address = "127.0.0.1"
+headless = true
+maxUploadSize = 5
+fileWatcherType = "none"
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+serverAddress = "127.0.0.1"
+
+[client]
+toolbarMode = "minimal"

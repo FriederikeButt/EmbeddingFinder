@@ -1,0 +1,164 @@
+{
+ "codes": {
+  "q54": {
+   "G": [
+    3,
+    3,
+    1
+   ],
+   "a": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "b": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "c": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "d": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "d_X": {
+    "distance": 6,
+    "md5": "9fe45ae6568fd6ae2192668955df216f",
+    "path": "earlier research run"
+   },
+   "d_Z": {
+    "distance": 6,
+    "md5": "24039657f6a14a4d259a969dc2802fe4",
+    "path": "earlier research run"
+   },
+   "published": [
+    54,
+    6,
+    6
+   ],
+   "sha256_HX": "d5b75084bdf8a3fe40af03058922f1d4aa9be1d2ab68f5fc5eddb57d54d6934d",
+   "sha256_HZ": "ee9f129f898d22dda1eadd0d27eb73e5bd3d7759df1bde3adcaf8a87b3bb8d36"
+  },
+  "q72": {
+   "G": [
+    3,
+    4,
+    1
+   ],
+   "a": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "b": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "c": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "d": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ],
+   "d_X": {
+    "distance": 8,
+    "md5": "08a68fcd7f9df3f1e36063c7ea24bc5e",
+    "path": "earlier research run"
+   },
+   "d_Z": {
+    "distance": 8,
+    "md5": "85517014ef4277c14f5ba80cadbdd3e7",
+    "path": "earlier research run"
+   },
+   "published": [
+    72,
+    6,
+    8
+   ],
+   "sha256_HX": "97315621d53c16d716a081eac6e5047c81fbd1afd90d32e7776160c91a5489af",
+   "sha256_HZ": "e76b41f93f77d2ca389923da56aa98bee75bdc8fb05c0aa0561e40d62bf7d1cb"
+  }
+ },
+ "source": {
+  "q_codes": {
+   "md5": "d1f0ccaa341b8955d9b1ab56b5ec90a2",
+   "path": "earlier research run"
+  }
+ }
+}

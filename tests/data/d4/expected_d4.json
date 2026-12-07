@@ -1,0 +1,367 @@
+{
+ "note": "reference numbers computed independently of embedfind; escape pairs are (Z errors, X errors); never edit to make a test pass",
+ "es_root": "earlier research data",
+ "hosts": {
+  "tcc6": {
+   "n": 72,
+   "k": 4,
+   "sha256": "377fc50b2c93e5352071df8d11031fa5cd92253d9c4122a0e1a4de7cb394dcfa",
+   "equal_to": "common_d5.bb('tcc6')"
+  },
+  "tcc9": {
+   "n": 162,
+   "k": 4,
+   "sha256": "9d94202b172aacc090cfda9ba8733dd7f94885b0363b569c00d78418a0e4869e",
+   "equal_to": "common_d5.bb('tcc9')"
+  },
+  "cp70": {
+   "n": 70,
+   "k": 6,
+   "sha256": "e9c3ff65d8f8bec972f1350ee40315bca53534b19f4fa0b1fed832ff26db6ad9",
+   "equal_to": "common_d5.bb('cp70')"
+  },
+  "r381": {
+   "n": 78,
+   "k": 6,
+   "sha256": "0869e6a7f89fe4cb24983a626c922b2d76e6370f6d711a75e21ed65772e2da33",
+   "equal_to": "common_d5.bb('r381')"
+  },
+  "sd66": {
+   "n": 66,
+   "k": 6,
+   "sha256": "f1a821166f719b0edb842d661cacaa733cd847990b0822f3a20d9b5d1221ef1a",
+   "equal_to": "common_d5.bb('sd66')"
+  },
+  "sd80": {
+   "n": 80,
+   "k": 10,
+   "sha256": "9d74be803201cdecb8b2b0145eb9355ad0e3bc52a8d0da44d603cf0a7c27941c",
+   "equal_to": "common_d5.bb('sd80')"
+  },
+  "sd96": {
+   "n": 96,
+   "k": 12,
+   "sha256": "4f2fe09f1bfe6782fa18c1032a52d521e84c653c14f4727e307c416ce983df5a",
+   "equal_to": "common_d5.bb('sd96')"
+  }
+ },
+ "inner": {
+  "cc19": "identical to inner_codes.cc19() (matrix and positions)",
+  "usc25": "annealer type 1 = the [[25,1,4]] surface code mapped by VV(i,j)->(2i,2j), CC(r1,r2)->(2r1+1,2r2+1): equal row spaces and logical classes"
+ },
+ "annt6_ghz_letters": "same",
+ "cases": {
+  "AC1": {
+   "case": "[[19,1,5]] x 1 in tcc6 [[72,4,8]]",
+   "source": "earlier research run",
+   "md5": "9f421b2281654711e64da053dfc55a11",
+   "distance": 4,
+   "expected": {
+    "W": [
+     4,
+     4
+    ],
+    "checks": [
+     2,
+     2
+    ],
+    "f_X": 2,
+    "f_Z": 1,
+    "n_bad_w4": {
+     "Z_errors": 20,
+     "X_errors": 62
+    },
+    "min_bad_weight": {
+     "Z_errors": 4,
+     "X_errors": 4
+    },
+    "counts": {
+     "zero": 21,
+     "plus": 26,
+     "bell": 3,
+     "ghzZ": 0,
+     "ghzX": 0
+    }
+   }
+  },
+  "AC7": {
+   "case": "[[19,1,5]] x 1 in tcc9 [[162,4,12]], escape 5",
+   "source": "earlier research run",
+   "md5": "b691d966b0c090593de6db605b708d0f",
+   "distance": 5,
+   "expected": {
+    "W": [
+     5,
+     5
+    ],
+    "checks": [
+     3,
+     3
+    ],
+    "f_X": 1,
+    "f_Z": 2,
+    "n_bad_w4": {
+     "Z_errors": 0,
+     "X_errors": 0
+    },
+    "min_bad_weight": {
+     "Z_errors": ">4",
+     "X_errors": ">4"
+    },
+    "counts": {
+     "zero": 41,
+     "plus": 51,
+     "bell": 15,
+     "ghzZ": 2,
+     "ghzX": 5
+    }
+   }
+  },
+  "AC2": {
+   "case": "[[19,1,5]] x 2 in r381 [[78,6,8]], all |+bar>",
+   "source": "earlier research run",
+   "md5": "5e053347e4577717bf1cd92d1dbc14f8",
+   "distance": 4,
+   "expected": {
+    "W_per_target": {
+     "Z_errors": [
+      4,
+      4
+     ],
+     "X_errors": [
+      4,
+      4
+     ]
+    },
+    "W": [
+     4,
+     4
+    ],
+    "checks_per_target": {
+     "Z_errors": [
+      3,
+      3
+     ],
+     "X_errors": [
+      4,
+      4
+     ]
+    },
+    "f_X": 4,
+    "f_Z": 0,
+    "n_bad_w4": {
+     "Z_errors": 51,
+     "X_errors": 232
+    },
+    "counts": {
+     "zero": 4,
+     "plus": 4,
+     "bell": 16,
+     "ghzZ": 0,
+     "ghzX": 0
+    }
+   }
+  },
+  "AC3": {
+   "case": "[[19,1,5]] x 3 in r381, one |0bar> spectator",
+   "source": "earlier research run",
+   "md5": "fcd79d8e3eea60016e6b774d73af8a8c",
+   "distance": 4,
+   "expected": {
+    "W_per_target": {
+     "Z_errors": [
+      4,
+      4,
+      4
+     ],
+     "X_errors": [
+      4,
+      4,
+      4
+     ]
+    },
+    "W": [
+     4,
+     4
+    ],
+    "checks_per_target": {
+     "Z_errors": [
+      3,
+      3,
+      3
+     ],
+     "X_errors": [
+      3,
+      3,
+      3
+     ]
+    },
+    "f_X": 2,
+    "f_Z": 1,
+    "n_bad_w4": {
+     "Z_errors": 95,
+     "X_errors": 237
+    },
+    "counts": {
+     "zero": 0,
+     "plus": 1,
+     "bell": 10,
+     "ghzZ": 0,
+     "ghzX": 0
+    }
+   }
+  },
+  "AC2_annt": {
+   "case": "AC2 imported from an annealer state file (same roles)",
+   "source": "earlier research run",
+   "md5": "525c11ad176c420651a6a5b7e27f5c91",
+   "distance": 4,
+   "expected": {
+    "W_per_target": {
+     "Z_errors": [
+      4,
+      4
+     ],
+     "X_errors": [
+      4,
+      4
+     ]
+    },
+    "W": [
+     4,
+     4
+    ],
+    "checks_per_target": {
+     "Z_errors": [
+      3,
+      3
+     ],
+     "X_errors": [
+      4,
+      4
+     ]
+    },
+    "f_X": 4,
+    "f_Z": 0,
+    "n_bad_w4": {
+     "Z_errors": 51,
+     "X_errors": 232
+    },
+    "counts": {
+     "zero": 4,
+     "plus": 4,
+     "bell": 16,
+     "ghzZ": 0,
+     "ghzX": 0
+    },
+    "same_roles_as": "AC2"
+   }
+  },
+  "AC4": {
+   "case": "[[19,1,5]] x 1 in cp70 [[70,6,8]], stored readouts",
+   "source": "earlier research run",
+   "md5": "b0821112c4d0b1cccda819d4851dfbf6",
+   "distance": 4,
+   "expected": {
+    "W": [
+     4,
+     4
+    ],
+    "checks": [
+     2,
+     3
+    ],
+    "f_X": 4,
+    "f_Z": 1,
+    "n_bad_w4": {
+     "Z_errors": 142,
+     "X_errors": 194
+    },
+    "min_bad_weight": {
+     "Z_errors": 4,
+     "X_errors": 4
+    },
+    "counts": {
+     "zero": 12,
+     "plus": 7,
+     "bell": 7,
+     "ghzZ": 2,
+     "ghzX": 4
+    },
+    "checks+readouts": [
+     4,
+     4
+    ],
+    "n_readouts": [
+     4,
+     1
+    ]
+   }
+  },
+  "AC4_near": {
+   "case": "cp70 near miss: one harmful weight-3 X error (start for the near-miss find)",
+   "source": "earlier research run",
+   "md5": "8ab424c62048ab1c029bfc59971c924d",
+   "distance": 4,
+   "expected": {
+    "status": "TIMEOUT",
+    "harm": 1.0,
+    "harmful_w1_3": {
+     "Z_errors": [
+      0,
+      0,
+      0
+     ],
+     "X_errors": [
+      0,
+      0,
+      1
+     ]
+    },
+    "counts": {
+     "zero": 7,
+     "plus": 15,
+     "bell": 7,
+     "ghzZ": 3,
+     "ghzX": 2
+    }
+   }
+  },
+  "AC5_near": {
+   "case": "[[25,1,4]] x 1 in tcc6, direct-embedding near miss (annealer state)",
+   "source": "earlier research run",
+   "md5": "ad6fed14122f27f95aaad7f35fe02dd6",
+   "distance": 4,
+   "expected": {
+    "W": [
+     3,
+     2
+    ],
+    "bad_Z_errors": {
+     "1": 0,
+     "2": 0,
+     "3": 2
+    },
+    "bad_X_errors": {
+     "1": 0,
+     "2": 1,
+     "3": 5
+    },
+    "f_X": 3,
+    "f_Z": 0,
+    "counts": {
+     "zero": 11,
+     "plus": 13,
+     "bell": 4,
+     "ghzZ": 2,
+     "ghzX": 3
+    },
+    "ghz_letters": "same"
+   }
+  }
+ },
+ "verify_jsonl": {
+  "source": "earlier research run",
+  "md5": "02532d442a93abcd6ac5f825f1d98e3b"
+ }
+}

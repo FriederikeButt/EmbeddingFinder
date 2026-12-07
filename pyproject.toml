@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embedfind"
+version = "0.2.0.dev0"
+description = "Find and exactly verify embeddings of small CSS codes into CSS host code blocks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["numpy", "python-sat"]
+classifiers = ["Private :: Do Not Upload"]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+stim = ["stim"]
+groups = ["pynauty"]
+gui = ["streamlit"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+embedfind = ["data/tricycle_aut/*.npz", "data/tricycle_aut/*.md", "data/inner_aut/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: long-running test (search or exact distance); run with -m slow",
+           "benchmark: search benchmark with a CPU cap of 120-1 200 s, run with -m benchmark"]
+addopts = "-m 'not slow and not benchmark'"
