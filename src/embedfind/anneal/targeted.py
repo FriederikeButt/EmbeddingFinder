@@ -220,7 +220,7 @@ def prune_ok(st, need: int) -> bool:
 
 
 def edge_state(host, place, rng):
-    """start labelling (port of the idea of tcc_multi/seed_t.py mode "edge", host-generic): code qubits from
+    """start labelling ("edge" mode, any host): code qubits from
     ``place``; for every X or Z host check (random order) whose support outside the code region is exactly two free
     qubits, those two become a Bell pair; every other outside qubit |0> or |+> at random"""
     n = host.n

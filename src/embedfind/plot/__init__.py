@@ -1,8 +1,9 @@
 """Embedding figures and the logicals text output.  matplotlib is an optional extra ([plot]).
 
 ``plot_embedding(emb)`` (module ``figure``): the host lattice with every qubit named, code qubits in
-the copy colour, |0> grey, |+> orange, Bell members with a badge "k", GHZ members "Gk", check dots, the target X̄ (red) /
-Z̄ (blue) frames of copy 1; a diagram of the embedded code per copy; a legend for every symbol.
+the copy colour with a black outline, |0> grey, |+> orange, Bell members split |+> / |0> with a badge "k", GHZ members
+"Gk", check dots, the target X̄ (red) / Z̄ (green) of copy 1 as fills; a diagram of the embedded code per copy; a legend
+for every symbol.
 ``logicals_text(emb)`` lists the target X̄, Z̄ of every copy by host qubit names.
 """
 from __future__ import annotations

@@ -329,7 +329,7 @@ class Evaluator:
     def witnesses(self, st: dict, detectors: str = "checks+spectators", wmax: int = 3, limit: int = 256):
         """harmful undetected supports of weight <= min(wmax, 3) for both sides (W model: W-undetected, flipping a
         target; checks model: D-undetected, flipping a target at the representatives x0), lowest weights first, at most
-        ``limit``; used as the focus of targeted moves (port of cp70_more/anneal_cp.py ``bad_list``)"""
+        ``limit``; used as the focus of targeted moves"""
         out = []
         wm = min(wmax, 3)
         for t in ("X", "Z"):

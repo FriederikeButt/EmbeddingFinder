@@ -4,7 +4,4 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
-scratch/
-results/
-logs/
 .DS_Store

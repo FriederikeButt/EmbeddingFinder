@@ -1,16 +1,18 @@
 """Embedding figure.
 
 Everything is drawn in millimetres (y down):
-* host lattice: one rounded square per host qubit (CELL mm apart), the host qubit name inside it; code qubits in the copy
-  colour, |0> grey, |+> orange, Bell-pair members white with a dark badge "k" (pair k), GHZ members with a badge "Gk";
-  checks as small grey dots between the qubits; optional frames for the target logicals of one copy (default copy 1; X̄ red, Z̄ blue);
+* host lattice in a light grey rounded frame: one rounded square per host qubit (CELL mm apart), the host qubit name
+  inside it; code qubits filled with a light tint of the copy colour and outlined in black (the only black outlines),
+  |0> light grey, |+> light orange, Bell-pair members split |+> / |0> with a white slash and a dark badge "k" (pair k),
+  GHZ members the same with a badge "Gk"; checks as small grey dots between the qubits; the target logicals of one copy
+  (default copy 1) as fills: X̄ red, Z̄ green, a qubit in both split red / green;
 * right of the lattice (or below it, for wide hosts / many copies): a diagram of the embedded code for every copy, each
-  inner qubit drawn as a square with the name of the host qubit it sits on, the same frames;
+  inner qubit drawn as a square with the name of the host qubit it sits on, the same fills, grey diagram lines;
 * optional host checks (``stabilizers_x``, ``stabilizers_z``): numbered dots on every qubit a chosen check acts on
   (X checks red, Z checks blue; on BB hosts also on the check's own position);
 * a legend below that explains every symbol.
-Style as the paper's embedding figures: Helvetica 7 pt for title and legend, qubit names 5.2 pt centred on 3.8 mm squares
-(4.8 mm pitch), Bell / GHZ numbers 4.9 pt in a disc on the square's top-left corner, outlines 1.05 pt.
+Style: title 8.5 pt, legend Helvetica 7 pt, qubit names 5.2 pt centred on
+3.8 mm squares (code qubits 4.2 mm, 4.8 mm pitch), Bell / GHZ numbers 4.9 pt in a disc on the square's top-left corner.
 """
 from __future__ import annotations
 
@@ -28,7 +30,8 @@ NAME_FS = 5.2                         # host qubit names (pt)
 BADGE_FS = 4.9                        # Bell / GHZ numbers (pt)
 BADGE_R = 2.85 * 25.4 / 72            # badge disc radius (mm)
 CHECK_R = 0.2                         # check dots (mm)
-LW_OP, LW_BELL = 1.05, 0.4
+CODE_GROW = 0.4                       # code qubits on the lattice are 0.4 mm larger (their outline sits outside)
+T_DY = 3.6                            # title baseline above the frame top (mm)
 STAB_R, STAB_FS = 0.78, 4.4           # numbered dots of chosen host checks: radius (mm), digit size (pt)
 DET_COL = {"X": "#b35900", "Z": "#00796b"}  # detector badges: X-type (catch Z errors) orange, Z-type teal
 DIAG_W = 30.0                         # width of one inner-code diagram (mm)
@@ -40,7 +43,7 @@ F_TRI = [[1, 3, 7, 5], [2, 6, 7, 3], [4, 5, 7, 6]]
 
 
 def _tetra_uv_tall():
-    """[[15,1,3]] tetrahedron, label j at the mean of the corners of its set bits (appendix figure view, taller than wide)"""
+    """[[15,1,3]] tetrahedron, label j at the mean of the corners of its set bits (view taller than wide)"""
     phi, e, th = 1.292, 0.325, np.radians(30.0)
     C = [np.array([np.cos(phi + k * 2 * np.pi / 3), 0.0, np.sin(phi + k * 2 * np.pi / 3)]) for k in range(3)]
     C.append(np.array([0.0, np.sqrt(2.0), 0.0]))
@@ -70,26 +73,38 @@ class _Canvas:
         t.remove()
         return w
 
-    def square(self, x, y, s, fc, alpha, ec=None, lw=0.0, z=3):
+    def square(self, x, y, s, fc, ec="none", lw=0.0, z=3):
+        """opaque rounded square of side s centred at (x, y)"""
         from matplotlib.patches import FancyBboxPatch
-        rs = "round,pad=0,rounding_size=%.2f" % (s * 0.16)
-        self.ax.add_patch(FancyBboxPatch((x - s / 2, y - s / 2), s, s, boxstyle=rs, fc="white", ec="none", zorder=z))
-        self.ax.add_patch(FancyBboxPatch((x - s / 2, y - s / 2), s, s, boxstyle=rs, fc=fc, alpha=alpha, ec="none",
-                                         zorder=z + 0.1))
-        if ec:
-            self.ax.add_patch(FancyBboxPatch((x - s / 2, y - s / 2), s, s, boxstyle=rs, fc="none", ec=ec, lw=lw,
-                                             zorder=z + 0.2))
+        self.ax.add_patch(FancyBboxPatch((x - s / 2, y - s / 2), s, s, boxstyle="round,pad=0,rounding_size=%.2f"
+                                         % (s * 0.16), fc=fc, ec=ec, lw=lw, zorder=z))
 
-    def frames(self, x, y, s, inx, inz, z=3.4):
-        """X̄: red frame on the square; Z̄: blue frame (just outside the red one when the qubit carries both)"""
-        from matplotlib.patches import FancyBboxPatch
-        if inx:
-            self.ax.add_patch(FancyBboxPatch((x - s / 2, y - s / 2), s, s, boxstyle="round,pad=0,rounding_size=%.2f"
-                                             % (s * 0.16), fc="none", ec=S.XCOL, lw=LW_OP, zorder=z))
-        if inz:
-            t = s + (0.78 if inx else 0)
-            self.ax.add_patch(FancyBboxPatch((x - t / 2, y - t / 2), t, t, boxstyle="round,pad=0,rounding_size=%.2f"
-                                             % (t * 0.16), fc="none", ec=S.ZCOL, lw=LW_OP, zorder=z + 0.05))
+    def split(self, x, y, s, fc_tl, fc_br, ec="none", lw=0.0, z=3):
+        """rounded square split by a white slash: top-left half fc_tl, bottom-right half fc_br (y down)"""
+        from matplotlib.patches import FancyBboxPatch, Polygon
+        rs = "round,pad=0,rounding_size=%.2f" % (s * 0.16)
+        clip = FancyBboxPatch((x - s / 2, y - s / 2), s, s, boxstyle=rs, fc="none", ec="none", zorder=z)
+        self.ax.add_patch(clip)
+        l, r, t, b = x - s / 2, x + s / 2, y - s / 2, y + s / 2
+        for pts, fc in ((((l, b), (l, t), (r, t)), fc_tl), (((l, b), (r, b), (r, t)), fc_br)):
+            pg = Polygon(pts, closed=True, fc=fc, ec="none", zorder=z)
+            self.ax.add_patch(pg)
+            pg.set_clip_path(clip)
+        ln, = self.ax.plot([l, r], [b, t], color="white", lw=0.45, zorder=z)
+        ln.set_clip_path(clip)
+        if ec != "none":
+            self.ax.add_patch(FancyBboxPatch((l, t), s, s, boxstyle=rs, fc="none", ec=ec, lw=lw, zorder=z + 0.2))
+
+    def qsq(self, x, y, s, base, inx=False, inz=False, ec="none", lw=0.0, z=3):
+        """a qubit square: on the target X̄ red, on Z̄ green, on both split; otherwise base (None: the Bell glyph)"""
+        if inx and inz:
+            self.split(x, y, s, S.XFILL, S.ZFILL, ec, lw, z)
+        elif inx or inz:
+            self.square(x, y, s, S.XFILL if inx else S.ZFILL, ec, lw, z)
+        elif base is None:
+            self.split(x, y, s, S.FILLP, S.FILL0, ec, lw, z)
+        else:
+            self.square(x, y, s, base, ec, lw, z)
 
     def badge(self, x, y, txt, fc, size=BADGE_FS, r=BADGE_R):
         """a disc of radius r centred at (x, y); two or more characters: a pill of the same height and left / top
@@ -122,16 +137,16 @@ class _Canvas:
             self.text(cx, cy, str(txt), STAB_FS, "white", ha="center", va="center_baseline", bold=True, z=6.6)
             cur -= w + gap
 
-    def qubit(self, x, y, s, role, name, copy_index=0, tag=None, inx=False, inz=False, name_fs=NAME_FS):
+    def qubit(self, x, y, s, role, name, copy_index=0, tag=None, inx=False, inz=False, name_fs=NAME_FS, grow=0.0):
+        """grow: extra side length (mm) of a code-qubit square (CODE_GROW on the lattice, 0 in the diagrams)"""
         if role == "code":
-            self.square(x, y, s, *S.COPY[copy_index % len(S.COPY)])
+            self.qsq(x, y, s + grow, S.COPY_TINT[copy_index % len(S.COPY_TINT)], inx, inz, S.CODE_EC, S.CODE_LW)
         elif role in ("bell", "ghzX", "ghzZ"):
-            self.square(x, y, s, S.BELL, 1.0, ec=S.TXT, lw=LW_BELL)
+            self.qsq(x, y, s, None, inx, inz)
             fc = S.BADGE if role == "bell" else S.GHZ_COL[role[-1]]
             self.badge(x - s / 2 + 0.3 * PT, y - s / 2 + 0.3 * PT, tag, fc)     # centre on the top-left corner
         else:
-            self.square(x, y, s, *(S.PLUS if role == "plus" else S.ZERO))
-        self.frames(x, y, s, inx, inz)
+            self.qsq(x, y, s, S.FILLP if role == "plus" else S.FILL0, inx, inz)
         if name:
             self.text(x, y, name, name_fs, S.SEC, ha="center", va="center_baseline", z=6)
 
@@ -172,7 +187,7 @@ def _inner_positions(inner, width, sc=1.0):
             for face in F_TRI:
                 pts = [(x0 + P[lab2a[l]][0], y0 + P[lab2a[l]][1]) for l in face]
                 cv.ax.add_patch(Polygon(pts, closed=True, fc=col, alpha=0.10, ec="none", zorder=1.5))
-                cv.ax.add_patch(Polygon(pts, closed=True, fc="none", ec=col, lw=0.5, zorder=1.6, joinstyle="round"))
+                cv.ax.add_patch(Polygon(pts, closed=True, fc="none", ec=S.DIAG_LINE, lw=0.6, zorder=1.6, joinstyle="round"))
         return P, s, ts * 208 + s, bg
     if inner.diagram == "qrm4x4" and sorted(labels) == list(range(1, 16)):
         UV, RR, DEP = _tetra_uv_tall()
@@ -188,7 +203,7 @@ def _inner_positions(inner, width, sc=1.0):
                 cv.ax.add_patch(Polygon([Q[j] for j in f], closed=True, fc=col, alpha=0.07, ec="none", zorder=1.3))
             back = min(itertools.combinations(corners, 2), key=lambda e_: DEP[e_[0] + e_[1]])
             for a_, b_ in itertools.combinations(corners, 2):
-                cv.ax.plot([Q[a_][0], Q[b_][0]], [Q[a_][1], Q[b_][1]], color=col, lw=0.6, zorder=1.6,
+                cv.ax.plot([Q[a_][0], Q[b_][0]], [Q[a_][1], Q[b_][1]], color=S.DIAG_LINE, lw=0.6, zorder=1.6,
                            linestyle=(0, (2.2, 1.4)) if (a_, b_) == back else "-")
             for f in itertools.combinations(corners, 3):
                 fc_ = sum(f)
@@ -226,16 +241,16 @@ def _inner_positions(inner, width, sc=1.0):
 
 
 def _code_name(inner):
-    return "[[%d,1,%d]]" % (inner.QX.shape[1], inner.d)
+    return "[[%d, 1, %d]]" % (inner.QX.shape[1], inner.d)
 
 
 def _host_params(host):
-    """[[n,k,d]] with the published distance of a catalogue host, else [[n,k]]"""
+    """[[n, k, d]] with the published distance of a catalogue host, else [[n, k]]"""
     from ..codes.catalog import PUBLISHED
     pub = PUBLISHED.get(getattr(host, "name", None) or "")
     if pub and pub[0] == host.n and pub[1] == host.k:
-        return "[[%d,%d,%d]]" % (host.n, host.k, min(pub[2:]))
-    return "[[%d,%d]]" % (host.n, host.k)
+        return "[[%d, %d, %d]]" % (host.n, host.k, min(pub[2:]))
+    return "[[%d, %d]]" % (host.n, host.k)
 
 
 def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = True, checks: bool = True,
@@ -245,9 +260,9 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
                    detectors_x: Sequence = (), detectors_z: Sequence = ()):
     """Draw the embedding on the host lattice; returns the matplotlib Figure (needs matplotlib).
 
-    Every host qubit is drawn with its name: code qubits in the colour of their copy, |0⟩ grey, |+⟩ orange, Bell
-    pairs with a badge "k", GHZ triples with "Gk". BB hosts are drawn on the torus, tricycle / quadcycle hosts as
-    sector panels, other hosts on a grid.
+    Every host qubit is drawn with its name: code qubits in a light tint of their copy's colour with a black outline,
+    |0⟩ light grey, |+⟩ light orange, Bell pairs split |+⟩ / |0⟩ with a badge "k", GHZ triples with "Gk". BB hosts are
+    drawn on the torus, tricycle / quadcycle hosts as sector panels, other hosts on a grid.
 
     Parameters
     ----------
@@ -260,7 +275,7 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
     checks : bool, default True
         Draw the check positions.
     logicals : bool, default True
-        Frame the target X̄ (red) and Z̄ (blue) of one copy (``logicals_copy``).
+        Fill the qubits of the target X̄ (red) and Z̄ (green) of one copy (``logicals_copy``); on both: split.
     title : str, optional
     width_mm : float, optional
         Ignored (kept for compatibility); the figure has its natural size, about 90 mm for BB72.
@@ -268,7 +283,7 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
     diagram : bool, default True
         Add a diagram of the embedded code per copy, labelled with host qubit names.
     logicals_copy : int, default 0
-        Which copy's target logicals to frame, 0-based (0 = copy 1 in the figure).
+        Which copy's target logicals to show, 0-based (0 = copy 1 in the figure).
     stabilizers_x, stabilizers_z : sequence of int, optional
         Host checks to show: row indices of ``host.HX`` / ``host.HZ``. The j-th X check is drawn as a red dot "j" on
         every qubit it acts on (Z checks: blue), on BB hosts also on the check's position; the legend gives the check
@@ -336,7 +351,8 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
         cell, sq, dw = CELL * sc, SQ * sc, DIAG_W * sc
         # geometry (mm)
         lat_w, lat_h = W * cell, H * cell
-        TITLE_H = 5.0
+        P = S.FRAME_PAD                                       # the lattice frame is lat_w + 2P by lat_h + 2P
+        TITLE_H = T_DY + 0.718 * S.TITLE_FS * PT + 0.4       # figure top -> frame top
         m = emb.m
         dP, ds, dh, dbg = _inner_positions(emb.inner, dw, sc)
         head = 3.6 if m > 1 else 0.0
@@ -344,9 +360,9 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
         ncol = int(math.ceil(m / per_col))
         side = diagram and lat_h >= head + dh and ncol <= 3
         if side:
-            fig_w = 0.6 + lat_w + ncol * (2.0 + dw) + 0.8 + 0.6
+            fig_w = 0.6 + lat_w + 2 * P + ncol * (2.0 + dw) + 0.8 + 0.6
         else:
-            fig_w = max(lat_w + 1.2, (min(m, 3) * (dw + 4.0) + 1.2) if diagram else 0.0)
+            fig_w = max(lat_w + 2 * P + 1.2, (min(m, 3) * (dw + 4.0) + 1.2) if diagram else 0.0)
         per_row = max(1, int((fig_w - 1.2) // (dw + 4.0)))
         per_row = int(math.ceil(m / math.ceil(m / per_row)))  # balanced rows (4 copies: 2 + 2, not 3 + 1)
         below_h = 0.0
@@ -356,7 +372,7 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
         # legend items (measured first so the figure height is known)
         c = emb.counts()
         items = [("C%d" % k, ("code qubit" + (", copy 1" if m > 1 else "")) if k == 0 else "copy %d" % (k + 1))
-                 for k in range(min(m, len(S.COPY)))]
+                 for k in range(min(m, len(S.COPY_TINT)))]
         items += [("zero", r"$|0\rangle$"), ("plus", r"$|{+}\rangle$")]
         if c["pairs"]:
             items.append(("bell", r"Bell pair k, $(|00\rangle+|11\rangle)/\sqrt{2}$"))
@@ -386,27 +402,30 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
         if cur:
             lines.append(cur)
         leg_h = (len(lines) * 4.2 + 2.2) if legend else 0.0
-        fig_h = TITLE_H + lat_h + below_h + leg_h + 1.0
+        fig_h = TITLE_H + lat_h + 2 * P + below_h + leg_h + 1.0
         if ax.figure is fig and len(fig.axes) == 1:
             fig.set_size_inches(fig_w * S.MM, fig_h * S.MM)
         ax.set_xlim(0, fig_w); ax.set_ylim(fig_h, 0); ax.set_aspect("equal")
         cv.ren = fig.canvas.get_renderer()
         # title
         ttl = title if title is not None else "%d × %s in %s" % (m, _code_name(emb.inner), _host_params(emb.host))
-        cv.text(0.6, 3.6, ttl, S.FS, bold=True)
-        X0, Y0 = 0.6, TITLE_H
+        cv.text(0.6, TITLE_H - T_DY, ttl, S.TITLE_FS)
+        X0, Y0 = 0.6 + P, TITLE_H + P
+        from matplotlib.patches import FancyBboxPatch
+        ax.add_patch(FancyBboxPatch((0.6, TITLE_H), lat_w + 2 * P, lat_h + 2 * P, boxstyle="round,pad=0,rounding_size=1.6",
+                                    fc=S.FRAME_BG, ec=S.FRAME_EC, lw=S.FRAME_LW, zorder=0.5))
         px = lambda x: X0 + cell * x + cell / 2
         py = lambda y: Y0 + cell * y + cell / 2
         if checks:
             from matplotlib.patches import Circle
             for pts in (L.get("xchecks", {}), L.get("zchecks", {})):
                 for (x, y) in pts.values():
-                    ax.add_patch(Circle((px(x), py(y)), CHECK_R, fc=S.CHK, ec="none", alpha=0.5, zorder=2))
+                    ax.add_patch(Circle((px(x), py(y)), CHECK_R, fc=S.CHK, ec="none", alpha=S.CHK_A, zorder=2))
         for q, (x, y) in pos.items():
             r = info.get(int(q), ("plus",))
             cv.qubit(px(x), py(y), sq, r[0], emb.host.qubit_name(int(q)) if names else None,
                      copy_index=r[1] if r[0] == "code" else 0, tag=r[1] if r[0] in ("bell", "ghzX", "ghzZ") else None,
-                     inx=bool(xs_ and int(q) in xs_), inz=bool(zs_ and int(q) in zs_), name_fs=nfs)
+                     inx=bool(xs_ and int(q) in xs_), inz=bool(zs_ and int(q) in zs_), name_fs=nfs, grow=CODE_GROW)
             if int(q) in marks:
                 cv.check_dots(px(x), py(y), sq, marks[int(q)])
         for typ, r, k in stab_num:                # BB hosts: also at the check's own position
@@ -420,14 +439,14 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
             if side:
                 for k in range(m):
                     col_i, row_i = divmod(k, per_col)
-                    spots.append((X0 + lat_w + 2.0 + col_i * (dw + 2.0), Y0 + row_i * (head + dh + 2.0), k))
+                    spots.append((X0 + lat_w + P + 2.0 + col_i * (dw + 2.0), Y0 + row_i * (head + dh + 2.0), k))
             else:
                 slot = (fig_w - 1.2) / per_row
                 for k in range(m):
                     row, col = divmod(k, per_row)
-                    spots.append((X0 + col * slot + (slot - dw) / 2, Y0 + lat_h + 2.5 + row * (head + dh + 2.0), k))
+                    spots.append((0.6 + col * slot + (slot - dw) / 2, Y0 + lat_h + P + 2.5 + row * (head + dh + 2.0), k))
             for (x0, y0, k) in spots:
-                col = S.COPY[k % len(S.COPY)][0]
+                col = S.COPY_BASE[k % len(S.COPY_BASE)]
                 if m > 1:
                     cv.text(x0, y0 + 2.4, "copy %d" % (k + 1), S.FS - 0.5, S.COPY_DARK[k % len(S.COPY_DARK)], bold=True)
                 yy = y0 + head
@@ -441,8 +460,8 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
                         cv.check_dots(x0 + u, yy + v, ds, marks[q])
         # legend
         if legend:
-            from matplotlib.patches import Circle, FancyBboxPatch
-            y = TITLE_H + lat_h + below_h + 1.2
+            from matplotlib.patches import Circle
+            y = TITLE_H + lat_h + 2 * P + below_h + 1.2
             ax.plot([0.6, fig_w - 0.6], [y, y], color="#d8d7d3", lw=0.5, zorder=1)      # thin rule above the legend
             y += 3.0
             for line in lines:
@@ -451,11 +470,11 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
                     x, w = x + pre(kind), w - pre(kind)
                     xc = x + SW / 2
                     if kind.startswith("C"):
-                        cv.square(xc, y, SW, *S.COPY[int(kind[1:]) % len(S.COPY)])
+                        cv.square(xc, y, SW, S.COPY_TINT[int(kind[1:]) % len(S.COPY_TINT)], S.CODE_EC, S.CODE_LW)
                     elif kind in ("zero", "plus"):
-                        cv.square(xc, y, SW, *(S.ZERO if kind == "zero" else S.PLUS))
+                        cv.square(xc, y, SW, S.FILL0 if kind == "zero" else S.FILLP)
                     elif kind in ("bell", "ghzX", "ghzZ"):
-                        cv.square(xc, y, SW, S.BELL, 1.0, ec=S.TXT, lw=LW_BELL)
+                        cv.split(xc, y, SW, S.FILLP, S.FILL0)
                         cv.badge(x + 0.3 * PT, y - SW / 2 + 0.3 * PT, "k" if kind == "bell" else "G",
                                  S.BADGE if kind == "bell" else S.GHZ_COL[kind[-1]])
                     elif kind.startswith("dX|") or kind.startswith("dZ|"):
@@ -468,11 +487,9 @@ def plot_embedding(emb, ax=None, layout: Optional[dict] = None, names: bool = Tr
                         off = SW / 2 - 0.15 - STAB_R
                         cv.check_dots(xc - off, y + off, SW, [(kind[1], int(kind[2:]))])
                     elif kind == "dot":
-                        ax.add_patch(Circle((xc, y), CHECK_R, fc=S.CHK, ec="none", alpha=0.5))
+                        ax.add_patch(Circle((xc, y), CHECK_R, fc=S.CHK, ec="none", alpha=S.CHK_A))
                     elif kind in ("X", "Z"):
-                        ax.add_patch(FancyBboxPatch((x + 0.2, y - SW / 2 + 0.2), SW - 0.4, SW - 0.4,
-                                                    boxstyle="round,pad=0,rounding_size=0.45", fc="white",
-                                                    ec=S.XCOL if kind == "X" else S.ZCOL, lw=LW_OP))
+                        cv.square(xc, y, SW, S.XFILL if kind == "X" else S.ZFILL)
                     cv.text(x + SW + 0.9, y, text, S.FS, va="center_baseline")
                     x += w
                 y += 4.2

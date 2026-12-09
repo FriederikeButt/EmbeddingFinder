@@ -1,12 +1,11 @@
 """Quadcycle codes (four-term abelian group-algebra codes; Menon et al., arXiv:2610.10731, Methods Eqs. 1-2, Table 2).
 
-Convention (source ``quadcycle/q_codes.py`` ``quadcycle``, unchanged; ``regmat`` as for tricycle codes):
+Convention (``regmat`` as for tricycle codes):
   G = Z_l x Z_m x Z_n, element (i, j, k) <-> index (i*m + j)*n + k, n_G = |G|; A, B, C, D = regmat(G, a|b|c|d).
   H_X = [[C^T, 0, B^T, D^T, 0, 0], [0, C^T, A^T, 0, D^T, 0], [A^T, B^T, 0, 0, 0, D^T], [0, 0, 0, A^T, B^T, C^T]]
   H_Z = [[B, A, C, 0, 0, 0], [D, 0, 0, C, 0, A], [0, D, 0, 0, C, B], [0, 0, D, B, A, 0]]
   (4 n_G rows each); qubit index s*n_G + g, sector s in {0, ..., 5} (names I..VI).
-Catalog: q54 [[54,6,6]] and q72 [[72,6,8]] (``CODES[...]["pub"]`` there; distances exact by SAT in
-``quadcycle/results/dist_q*_{X,Z}.json``).
+Catalog: q54 [[54,6,6]] and q72 [[72,6,8]] (distances exact by SAT).
 """
 from __future__ import annotations
 

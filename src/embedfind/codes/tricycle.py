@@ -1,6 +1,6 @@
 """Tricycle codes (three-block abelian group-algebra codes; Menon et al., arXiv:2508.10714, eq. (1) and App. A).
 
-Convention (source ``tricycle/common_tri.py``, unchanged):
+Convention:
   G = Z_l x Z_m x Z_n, element (i, j, k) <-> index (i*m + j)*n + k, n_G = |G|.
   regmat(a): column β has a one at row g + β for every monomial g of a  (B_G(a) of the paper).
   H_X = [A^T | B^T | C^T]                       (n_G rows)

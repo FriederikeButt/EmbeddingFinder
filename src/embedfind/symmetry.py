@@ -222,7 +222,7 @@ def bb_affine_family(code) -> List[Automorphism]:
 
 
 def tricycle_group(code) -> List[Automorphism]:
-    """Stored Tanner-graph group (package data, from tricycle/tri_aut.py) for catalog tricycle hosts, re-checked here;
+    """Stored Tanner-graph group (package data) for catalog tricycle hosts, re-checked here;
     other tricycle codes: the |G| translations."""
     fn = _os.path.join(_DATA, "tricycle_aut", "aut_%s.npz" % code.name) if code.name else None
     out = []

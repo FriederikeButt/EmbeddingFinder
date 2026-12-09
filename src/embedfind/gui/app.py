@@ -174,10 +174,17 @@ def _job_detectors(job_dir, side, model):
     return _detectors(path, os.path.getmtime(path), side, model)
 
 
+def _plot_code_mtime():
+    """last change of the figure code: figures drawn before it are redrawn (new style)"""
+    from embedfind.plot import figure, style
+    return max(os.path.getmtime(figure.__file__), os.path.getmtime(style.__file__))
+
+
 def _view_figure(job_dir, c, sx, sz, dx=(), dz=()):
-    """figure with the target logicals of copy c (0-based; None = no logicals) framed, the chosen host checks and
+    """figure with the target logicals of copy c (0-based; None = no logicals) filled, the chosen host checks and
     detectors marked; drawn once, then kept in the job folder (figure.svg for copy 1 alone, figure_copy<c>.svg,
-    views/<hash>.svg for other choices)"""
+    views/<hash>.svg for other choices); redrawn when it is older than the figure code (figure.svg also rewrites
+    figure.png and figure.pdf)"""
     if c is not None and not (sx or sz or dx or dz):
         out = os.path.join(job_dir, "figure.svg" if c == 0 else "figure_copy%d.svg" % (c + 1))
     else:
@@ -186,7 +193,7 @@ def _view_figure(job_dir, c, sx, sz, dx=(), dz=()):
         key = json.dumps([c, list(sx), list(sz), [(d.label, d.qubits) for d in dx], [(d.label, d.qubits) for d in dz]])
         out = os.path.join(job_dir, "views", "%s_%s.svg" % ("nologicals" if c is None else "copy%d" % (c + 1),
                                                            hashlib.sha1(key.encode()).hexdigest()[:12]))
-    if not os.path.exists(out):
+    if not os.path.exists(out) or os.path.getmtime(out) < _plot_code_mtime():
         try:
             with st.spinner("Drawing the figure (about a second the first time) ..."):
                 import matplotlib
@@ -196,6 +203,9 @@ def _view_figure(job_dir, c, sx, sz, dx=(), dz=()):
                                                stabilizers_x=list(sx), stabilizers_z=list(sz),
                                                detectors_x=list(dx), detectors_z=list(dz))
                 fig.savefig(out + ".tmp", format="svg")
+                if os.path.basename(out) == "figure.svg":
+                    fig.savefig(os.path.join(job_dir, "figure.png"), dpi=200)
+                    fig.savefig(os.path.join(job_dir, "figure.pdf"))
                 plt.close(fig)
                 os.replace(out + ".tmp", out)
         except Exception as e:                    # noqa: BLE001
@@ -224,7 +234,7 @@ def show_figure(job_dir):
     sel = c1.selectbox("Target logicals", list(range(emb.m)) + [-1],     # -1: none (None means "no selection")
                        format_func=lambda c: "none" if c < 0 else ("copy %d" % (c + 1) if emb.m > 1 else "show"),
                        key="lcopy_%s" % job_dir,
-                       help="The figure frames the target X̄ (red) and Z̄ (blue) of the chosen copy, on the host "
+                       help="The figure fills the qubits of the target X̄ (red) and Z̄ (green) of the chosen copy, on the host "
                             "lattice and in that copy's diagram. 'none': no logical operators.")
     sel = None if sel < 0 else sel
     show = c2.checkbox("Show host stabilizers", key="stab_%s" % job_dir,

@@ -81,8 +81,9 @@ code qubits, then the lowest weight. Any product with host stabilizers gives an 
 
 ![Steane code in BB72](img/steane_in_bb72.svg)
 
-Left: the 72 host qubits on the torus (L and R blocks); code qubits blue, |0⟩ grey, |+⟩ orange, the Bell pair marked
-"1" on both qubits, target X̄ framed red, Z̄ blue. Right: the Steane code with the host qubit of each position.
+Left: the 72 host qubits on the torus (L and R blocks); code qubits light blue with a black outline, |0⟩ light grey,
+|+⟩ light orange, the Bell pair split |+⟩ / |0⟩ and marked "1" on both qubits, target X̄ red, Z̄ green (a qubit on
+both: split). Right: the Steane code with the host qubit of each position.
 
 ## 3. Save, load and check a file
 

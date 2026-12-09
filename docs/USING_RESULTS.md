@@ -134,7 +134,8 @@ fig = emb.plot()
 fig.savefig("steane_in_bb72.png", dpi=200)
 ```
 
-Code qubits coloured, |0⟩ grey, |+⟩ orange, Bell pair k marked "k", target X̄ framed red and Z̄ blue; below, the
+Code qubits in the copy colour with a black outline, |0⟩ grey, |+⟩ orange, Bell pair k marked "k", target X̄ red and
+Z̄ green; below, the
 Steane code with the host qubit of each position. Options: `help(emb.plot)`.
 
 ## 6. Save and share

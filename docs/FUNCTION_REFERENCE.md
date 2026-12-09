@@ -254,8 +254,9 @@ only the identity is tried, so None means "not matched").
 `embedfind.plot` (needs matplotlib):
 - `plot_embedding(emb, ax=None, layout=None, names=True, checks=True, logicals=True, title=None, legend=True,
   diagram=True, logicals_copy=0, stabilizers_x=(), stabilizers_z=(), detectors_x=(), detectors_z=())` → Figure. BB hosts on the torus, tricycle and quadcycle hosts as sector panels, other
-  hosts on a grid; code qubits in the copy colour, \|0⟩ grey, \|+⟩ orange, Bell pairs "k", GHZ triples "Gk"; target X̄
-  red, Z̄ blue, of the copy `logicals_copy` (0-based; default copy 1); a diagram of the embedded code per copy.
+  hosts on a grid; code qubits in the copy colour with a black outline, \|0⟩ grey, \|+⟩ orange, Bell pairs "k", GHZ
+  triples "Gk"; target X̄ red, Z̄ green (filled), of the copy `logicals_copy` (0-based; default copy 1); a diagram of
+  the embedded code per copy.
   `stabilizers_x`, `stabilizers_z`: host checks to show (row indices of H_X, H_Z); the j-th X check is a red dot "j" on
   every qubit it acts on (Z checks blue; on BB hosts also on the check's position), named in the legend.
   `detectors_x`, `detectors_z`: `Detector`s (or `(label, qubits)` pairs) to show as labelled badges ("D1", "S1") on
