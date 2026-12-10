@@ -1,6 +1,6 @@
-# embedfind
+# EmbeddingFinder
 
-embedfind finds ways to move a small quantum error-correcting code into a larger one, and checks them.
+EmbeddingFinder finds embeddings of small codes within a larger host and verifies them. 
 
 You choose two codes:
 
